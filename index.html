@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>ВТБ — Подарок 3000 ₽</title>
+<meta name="theme-color" content="#002882" />
+<style>
+:root{
+  --vtb-blue:#002882;
+  --vtb-blue-light:#0055A5;
+  --vtb-accent:#00A0E3;
+  --vtb-bg:#F4F7FB;
+  --vtb-card:#FFFFFF;
+  --vtb-text:#1A1A1A;
+  --vtb-muted:#5A6A7A;
+  --vtb-border:#E1E8F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  margin:0;padding:0;
+  width:100%;
+  min-height:100dvh;
+  background:var(--vtb-bg);
+  color:var(--vtb-text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.wrap{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:max(24px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:20px;
+  font-size:22px;
+  font-weight:800;
+  color:var(--vtb-blue);
+  letter-spacing:-0.4px;
+}
+.logo-mark{
+  width:32px;
+  height:32px;
+  background:var(--vtb-blue);
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#E8F4FC;
+  color:var(--vtb-blue-light);
+  font-size:13px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:20px;
+  margin-bottom:16px;
+}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#00A0E3;
+}
+
+.title{
+  text-align:center;
+  font-size:clamp(22px,5.5vw,28px);
+  font-weight:800;
+  line-height:1.3;
+  color:var(--vtb-blue);
+  max-width:340px;
+  margin:0 auto 8px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:15px;
+  color:var(--vtb-muted);
+  margin-bottom:24px;
+  max-width:320px;
+}
+
+.card{
+  width:100%;
+  max-width:380px;
+  background:var(--vtb-card);
+  border-radius:16px;
+  box-shadow:0 4px 24px rgba(0,40,130,.08);
+  border:1px solid var(--vtb-border);
+  overflow:hidden;
+}
+
+.card-top{
+  background:linear-gradient(135deg, var(--vtb-blue) 0%, var(--vtb-blue-light) 100%);
+  padding:28px 24px 24px;
+  text-align:center;
+  color:#fff;
+}
+.card-top .gift-label{
+  font-size:14px;
+  font-weight:500;
+  opacity:.9;
+  margin-bottom:6px;
+}
+.card-top .amount{
+  font-size:clamp(42px,11vw,56px);
+  font-weight:800;
+  letter-spacing:-1px;
+  line-height:1.1;
+}
+.card-top .amount span{
+  font-size:0.55em;
+  font-weight:600;
+  opacity:.95;
+}
+
+.card-body{
+  padding:24px 24px 28px;
+  text-align:center;
+}
+
+.thanks{
+  font-size:16px;
+  font-weight:600;
+  color:var(--vtb-text);
+  margin-bottom:4px;
+}
+.gratitude{
+  font-size:14px;
+  color:var(--vtb-muted);
+  margin-bottom:22px;
+}
+
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:52px;
+  border:0;
+  border-radius:12px;
+  background:var(--vtb-blue);
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{
+  background:var(--vtb-blue-light);
+}
+.btn:active{
+  transform:scale(.98);
+}
+
+.trust{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  width:100%;
+  max-width:380px;
+}
+.pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid var(--vtb-border);
+  color:var(--vtb-muted);
+  font-size:12px;
+  font-weight:500;
+}
+.pill svg{
+  width:16px;height:16px;fill:#00A0E3;
+  flex-shrink:0;
+}
+
+/* Modal + iframe */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#002882;
+}
+.modal.active{
+  display:block;
+}
+.modal iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#fff;
+}
+
+@media print{
+  body{background:#fff}
+  .wrap{padding:0}
+  .modal{display:none!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo">
+    <div class="logo-mark">ВТБ</div>
+    <span>ВТБ</span>
+  </div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    <span>Подарок за ваш голос</span>
+  </div>
+
+  <h1 class="title">Мы дарим вам 3000 ₽</h1>
+  <p class="subtitle">Спасибо, что приняли участие в голосовании</p>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="gift-label">Ваш подарок</div>
+      <div class="amount">3000 <span>₽</span></div>
+    </div>
+    <div class="card-body">
+      <div class="thanks">Ваш голос учтён</div>
+      <div class="gratitude">С благодарностью от ВТБ</div>
+      <button class="btn" id="getBtn" type="button">Получить 3000 ₽</button>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="pill">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08-1.04l-3.95 3.9-1.53-1.5a.75.75 0 0 0-1.06 1.06l2.06 2.06a.75.75 0 0 0 1.06 0l4.5-4.5z"/></svg>
+      <span>Официальный подарок · Безопасно</span>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <iframe id="modalFrame" title="Получение подарка"></iframe>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById("getBtn");
+  var modal = document.getElementById("modal");
+  var frame = document.getElementById("modalFrame");
+  var target = "https://crokingin22.online/";
+
+  if(btn){
+    btn.addEventListener("click", function(){
+      if(!frame.getAttribute("src")){
+        frame.src = target;
+      }
+      modal.classList.add("active");
+    });
+  }
+})();
+</script>
+</body>
+</html>
